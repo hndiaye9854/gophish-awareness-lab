@@ -1,0 +1,35 @@
+# Stack de demonstration : Gophish seul, en conteneur.
+# Le TLS et le reverse proxy sont geres en dehors (nginx + Cloudflare sur le VPS).
+#
+# Ports publies sur la boucle locale uniquement (127.0.0.1) :
+#   8400 -> console d'administration (3333)   acces par tunnel SSH
+#   8401 -> serveur de la fausse page (8080)  proxifie par nginx vers kalao.hamidnd.me
+#
+# Rien n'est expose directement a Internet : c'est nginx qui publie 443.
+
+services:
+  gophish:
+    build:
+      context: ./gophish
+      args:
+        GOPHISH_VERSION: ${GOPHISH_VERSION:-0.12.1}
+        GOPHISH_SHA256: ${GOPHISH_SHA256:-}
+    image: awareness-lab/gophish:${GOPHISH_VERSION:-0.12.1}
+    container_name: gophish
+    restart: unless-stopped
+    environment:
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:-localhost}
+    ports:
+      - "127.0.0.1:8400:3333"
+      - "127.0.0.1:8401:8080"
+    volumes:
+      - gophish-data:/data
+    networks:
+      - web
+
+volumes:
+  gophish-data:
+
+networks:
+  web:
+    driver: bridge

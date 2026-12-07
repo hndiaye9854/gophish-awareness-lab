@@ -1,0 +1,61 @@
+<!--
+  Modèle d'email d'exercice, à importer dans Gophish (Email Templates > New > Import / coller).
+  Variables remplies automatiquement par Gophish pour chaque destinataire :
+    {{.FirstName}}  prénom
+    {{.URL}}        lien de suivi unique (c'est lui qui compte les clics)
+    {{.Tracker}}    pixel invisible de mesure d'ouverture (à laisser en bas)
+  Objet suggéré :
+    Action requise : accusé de lecture de la charte télétravail avant le 19 mars
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="margin:0;padding:0;background:#f2f4f7;font-family:Segoe UI,Arial,sans-serif;color:#1f2733;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f4f7;padding:24px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #e1e5eb;">
+          <tr>
+            <td style="background:#14213d;padding:18px 28px;color:#ffffff;font-size:15px;font-weight:bold;">
+              Ressources Humaines
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px;">
+              <p style="margin:0 0 16px;font-size:15px;">Bonjour {{.FirstName}},</p>
+              <p style="margin:0 0 16px;font-size:15px;line-height:1.5;">
+                La charte télétravail 2027 entre en vigueur le 1er avril. Chaque salarié doit
+                en accuser réception <strong>avant le vendredi 19 mars</strong>, faute de quoi
+                ses jours de télétravail ne pourront pas être planifiés dans l'outil de gestion
+                des temps.
+              </p>
+              <p style="margin:0 0 24px;font-size:15px;line-height:1.5;">
+                Merci de vous connecter avec vos identifiants habituels pour consulter le
+                document et le signer :
+              </p>
+              <p style="margin:0 0 28px;">
+                <a href="{{.URL}}" style="background:#1a56b0;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:5px;font-size:15px;display:inline-block;">
+                  Consulter et signer la charte
+                </a>
+              </p>
+              <p style="margin:0;font-size:14px;color:#5b6470;">
+                Cordialement,<br>
+                Service des Ressources Humaines
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="background:#f7f8fa;padding:14px 28px;font-size:11px;color:#8a94a3;">
+              Ce message est destiné à l'usage interne. Merci de ne pas le transférer.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+  {{.Tracker}}
+</body>
+</html>

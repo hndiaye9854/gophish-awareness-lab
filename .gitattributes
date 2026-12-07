@@ -1,0 +1,5 @@
+# Les scripts shell et l'entrypoint doivent rester en LF (executes dans des conteneurs Linux).
+*.sh text eol=lf
+entrypoint.sh text eol=lf
+*.yml text eol=lf
+*.conf text eol=lf

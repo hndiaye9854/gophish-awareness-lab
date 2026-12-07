@@ -1,0 +1,56 @@
+<!--
+  Fausse page de connexion, à importer dans Gophish (Landing Pages > New > coller ce HTML).
+  Réglages à cocher dans Gophish :
+    - Capture Submitted Data  : OUI (on mesure que le formulaire a été soumis)
+    - Capture Passwords       : NON (on ne stocke aucun mot de passe, voir CONSENT.md)
+    - Redirect to             : une page d'explication (ou la vraie page d'intranet)
+  Gophish remplace automatiquement l'action du formulaire pour enregistrer la soumission,
+  puis applique la redirection configurée.
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion à l'intranet</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Segoe UI, Arial, sans-serif; background:#eef1f5; color:#1f2733;
+           display:flex; min-height:100vh; align-items:center; justify-content:center; }
+    .card { background:#fff; width:360px; max-width:92vw; border-radius:10px;
+            box-shadow:0 10px 30px rgba(11,18,34,.12); overflow:hidden; }
+    .head { background:#14213d; color:#fff; padding:22px 26px; }
+    .head .logo { font-weight:700; letter-spacing:.5px; font-size:16px; }
+    .head .sub { font-size:12px; opacity:.75; margin-top:4px; }
+    .body { padding:26px; }
+    h1 { font-size:18px; margin:0 0 18px; }
+    label { display:block; font-size:13px; color:#5b6470; margin:14px 0 6px; }
+    input { width:100%; padding:11px 12px; border:1px solid #c9cfd8; border-radius:6px; font-size:14px; }
+    input:focus { outline:none; border-color:#1a56b0; }
+    button { width:100%; margin-top:22px; padding:12px; background:#1a56b0; color:#fff; border:0;
+             border-radius:6px; font-size:15px; font-weight:600; cursor:pointer; }
+    .foot { text-align:center; font-size:12px; color:#8a94a3; padding:16px; border-top:1px solid #eef1f5; }
+    .lock { font-size:12px; color:#1f7a6e; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      <div class="logo">PORTAIL INTERNE</div>
+      <div class="sub">Espace Ressources Humaines</div>
+    </div>
+    <div class="body">
+      <h1>Connexion</h1>
+      <form method="post">
+        <label for="user">Identifiant</label>
+        <input id="user" name="username" type="text" autocomplete="off" placeholder="prenom.nom">
+        <label for="pass">Mot de passe</label>
+        <input id="pass" name="password" type="password" autocomplete="off" placeholder="••••••••">
+        <button type="submit">Se connecter</button>
+      </form>
+      <div class="lock">Connexion sécurisée</div>
+    </div>
+    <div class="foot">En cas de problème, contactez le support interne.</div>
+  </div>
+</body>
+</html>
