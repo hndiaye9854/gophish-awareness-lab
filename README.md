@@ -71,7 +71,6 @@ d'origine Cloudflare installé pour nginx.
 | [`docs/05-installation-locale.md`](docs/05-installation-locale.md) | installer et lancer Gophish en local, pas à pas (pour un coéquipier) |
 | [`docs/01-deploiement.md`](docs/01-deploiement.md) | DNS Cloudflare, Docker, nginx, tunnel SSH, dépannage |
 | [`docs/02-campagne.md`](docs/02-campagne.md) | SMTP, fausse page, email, groupe, lancement |
-| [`docs/03-demo-jour-j.md`](docs/03-demo-jour-j.md) | déroulé minuté des 15 minutes |
 | [`docs/04-ethique-nettoyage.md`](docs/04-ethique-nettoyage.md) | règles, données, suppression |
 | [`CONSENT.md`](CONSENT.md) | consentement et message type aux participants |
 
