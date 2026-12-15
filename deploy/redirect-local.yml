@@ -1,0 +1,21 @@
+# Conteneur nginx local qui sert la page d'explication (page-exercice.html)
+# comme index.html, pour servir de cible au champ "Redirect to" de Gophish en local.
+#
+# Le fichier est monte en lecture seule : modifier page-exercice.html suffit, pas de rebuild.
+# Publie sur la boucle locale uniquement (127.0.0.1) : rien n'est expose a Internet.
+#
+# Usage (depuis la racine du depot) :
+#   docker compose -f deploy/redirect-local.yml up -d
+#   -> http://localhost:8402
+# Arret :
+#   docker compose -f deploy/redirect-local.yml down
+
+services:
+  page-exercice:
+    image: nginx:alpine
+    container_name: page-exercice
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8402:80"
+    volumes:
+      - ../templates/landing/page-exercice.html:/usr/share/nginx/html/index.html:ro

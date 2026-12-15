@@ -33,7 +33,7 @@ docker compose version
 ```
 
 Les trois commandes doivent repondre une version. Si `docker` repond une erreur de
-connexion au daemon, c'est que Docker n'est pas demarre (voir 1.8).
+connexion au daemon, c'est que Docker n'est pas demarre (voir 1.9).
 
 ## 1.2 Recuperer le projet
 
@@ -102,7 +102,7 @@ docker compose logs gophish | grep -i "please login"
 
 Si cette ligne ne s'affiche pas, c'est que le conteneur a deja demarre une fois (le mot de
 passe n'apparait qu'au premier lancement). Dans ce cas, deux options : te servir du mot de
-passe deja note, ou repartir d'une base vierge (voir 1.7, suppression complete).
+passe deja note, ou repartir d'une base vierge (voir 1.8, suppression complete).
 
 ## 1.6 Ouvrir Gophish
 
@@ -123,7 +123,40 @@ Dans la console :
 La suite (profil d'envoi SMTP, modele d'email, fausse page, groupe de cibles, lancement)
 est decrite dans `docs/03-campagne.md`.
 
-## 1.7 Arreter, relancer, supprimer
+## 1.7 Page d'explication en local (cible du Redirect to)
+
+Apres avoir soumis le faux formulaire, le participant est renvoye vers une page qui explique
+que c'etait un exercice. En local, on sert cette page avec un petit conteneur nginx separe de
+Gophish, grace au fichier `deploy/redirect-local.yml` fourni.
+
+Depuis la racine du projet :
+
+```bash
+docker compose -f deploy/redirect-local.yml up -d
+```
+
+- Page d'explication : http://localhost:8402
+- C'est cette adresse que tu mettras dans Gophish, champ **Redirect to** de la Landing Page
+  (voir `docs/03-campagne.md`, section 3.2).
+
+Le fichier `templates/landing/page-exercice.html` est monte en lecture seule : si tu le
+modifies, recharge simplement la page dans le navigateur, sans reconstruire le conteneur.
+
+Pour l'arreter :
+
+```bash
+docker compose -f deploy/redirect-local.yml down
+```
+
+Tu as maintenant les trois adresses locales du projet :
+
+| Adresse | Role |
+|---------|------|
+| http://localhost:8400 | Console d'administration Gophish |
+| http://localhost:8401 | Fausse page vue par les participants |
+| http://localhost:8402 | Page d'explication (cible du Redirect to) |
+
+## 1.8 Arreter, relancer, supprimer
 
 Arreter sans rien perdre (les donnees restent dans le volume `gophish-data`) :
 
@@ -146,7 +179,7 @@ docker compose down -v
 Le drapeau `-v` efface aussi le volume, donc la base Gophish et le compte admin. Sans lui,
 les donnees sont conservees pour la prochaine fois.
 
-## 1.8 Problemes courants
+## 1.9 Problemes courants
 
 | Symptome | Cause / remede |
 |----------|----------------|
@@ -157,7 +190,7 @@ les donnees sont conservees pour la prochaine fois.
 | Le build echoue au telechargement de Gophish | Coupure reseau ou version introuvable. Verifie ta connexion et la valeur `GOPHISH_VERSION` du `.env` par rapport aux releases du projet Gophish. |
 | `docker compose` repond "command not found" | Version de Docker trop ancienne. Mets Docker a jour (Compose v2 est integre), ou utilise `docker-compose` (avec le tiret) selon ton installation. |
 
-## 1.9 A retenir
+## 1.10 A retenir
 
 - Rien n'est publie sur Internet : les ports sont lies a `127.0.0.1`, donc accessibles
   seulement depuis la machine locale.
