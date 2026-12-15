@@ -1,4 +1,4 @@
-# 5. Installation et lancement en local
+# 1. Installation et lancement en local
 
 Objectif : permettre a un coequipier de lancer Gophish sur sa propre machine, pour
 s'entrainer ou rejouer la demo, sans VPS, sans nginx et sans Cloudflare. Tout reste sur
@@ -7,7 +7,7 @@ la machine locale : Gophish n'ecoute que sur `127.0.0.1`, rien n'est expose a In
 Les commandes sont donnees pour Git Bash (fournis avec Git pour Windows), qui fonctionne
 aussi sur macOS et Linux. Les equivalents PowerShell sont indiques quand c'est utile.
 
-## 5.1 Ce dont tu as besoin
+## 1.1 Ce dont tu as besoin
 
 | Outil | Role | Ou l'obtenir |
 |-------|------|--------------|
@@ -33,9 +33,9 @@ docker compose version
 ```
 
 Les trois commandes doivent repondre une version. Si `docker` repond une erreur de
-connexion au daemon, c'est que Docker n'est pas demarre (voir 5.8).
+connexion au daemon, c'est que Docker n'est pas demarre (voir 1.8).
 
-## 5.2 Recuperer le projet
+## 1.2 Recuperer le projet
 
 Si tu as l'URL du depot :
 
@@ -52,7 +52,7 @@ cd chemin/vers/gophish-awareness-lab
 
 Tu dois voir, a la racine, le fichier `docker-compose.yml` et le dossier `gophish/`.
 
-## 5.3 Preparer la configuration
+## 1.3 Preparer la configuration
 
 Copie le fichier d'exemple en `.env` :
 
@@ -70,9 +70,9 @@ conviennent :
 - `PHISH_DOMAIN` sert seulement de rappel ; en local on ouvre la fausse page par
   `localhost:8401`.
 - Les identifiants SMTP ne se mettent jamais dans `.env` : ils se saisissent dans Gophish
-  (voir `docs/02-campagne.md`).
+  (voir `docs/03-campagne.md`).
 
-## 5.4 Demarrer Gophish
+## 1.4 Demarrer Gophish
 
 Assure-toi que Docker tourne (icone Docker Desktop active sous Windows et macOS), puis :
 
@@ -91,7 +91,7 @@ docker compose ps
 
 La colonne d'etat doit afficher `running` (ou `Up`).
 
-## 5.5 Recuperer le mot de passe admin initial
+## 1.5 Recuperer le mot de passe admin initial
 
 Au tout premier demarrage, Gophish genere un mot de passe pour le compte `admin` et
 l'ecrit dans les logs. Affiche-le :
@@ -102,9 +102,9 @@ docker compose logs gophish | grep -i "please login"
 
 Si cette ligne ne s'affiche pas, c'est que le conteneur a deja demarre une fois (le mot de
 passe n'apparait qu'au premier lancement). Dans ce cas, deux options : te servir du mot de
-passe deja note, ou repartir d'une base vierge (voir 5.7, suppression complete).
+passe deja note, ou repartir d'une base vierge (voir 1.7, suppression complete).
 
-## 5.6 Ouvrir Gophish
+## 1.6 Ouvrir Gophish
 
 Deux adresses, dans ton navigateur :
 
@@ -115,15 +115,15 @@ Deux adresses, dans ton navigateur :
 
 Dans la console :
 
-1. Connecte-toi avec l'identifiant `admin` et le mot de passe recupere en 5.5.
+1. Connecte-toi avec l'identifiant `admin` et le mot de passe recupere en 1.5.
 2. Gophish demande de changer le mot de passe au premier acces : choisis-en un.
 3. La fausse page (`localhost:8401`) renvoie une erreur 404 tant qu'aucune campagne n'est
    lancee. C'est normal : la page n'est servie que pendant une campagne active.
 
 La suite (profil d'envoi SMTP, modele d'email, fausse page, groupe de cibles, lancement)
-est decrite dans `docs/02-campagne.md`.
+est decrite dans `docs/03-campagne.md`.
 
-## 5.7 Arreter, relancer, supprimer
+## 1.7 Arreter, relancer, supprimer
 
 Arreter sans rien perdre (les donnees restent dans le volume `gophish-data`) :
 
@@ -146,7 +146,7 @@ docker compose down -v
 Le drapeau `-v` efface aussi le volume, donc la base Gophish et le compte admin. Sans lui,
 les donnees sont conservees pour la prochaine fois.
 
-## 5.8 Problemes courants
+## 1.8 Problemes courants
 
 | Symptome | Cause / remede |
 |----------|----------------|
@@ -157,7 +157,7 @@ les donnees sont conservees pour la prochaine fois.
 | Le build echoue au telechargement de Gophish | Coupure reseau ou version introuvable. Verifie ta connexion et la valeur `GOPHISH_VERSION` du `.env` par rapport aux releases du projet Gophish. |
 | `docker compose` repond "command not found" | Version de Docker trop ancienne. Mets Docker a jour (Compose v2 est integre), ou utilise `docker-compose` (avec le tiret) selon ton installation. |
 
-## 5.9 A retenir
+## 1.9 A retenir
 
 - Rien n'est publie sur Internet : les ports sont lies a `127.0.0.1`, donc accessibles
   seulement depuis la machine locale.
